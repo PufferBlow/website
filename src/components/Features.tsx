@@ -19,11 +19,9 @@ import {
 import type { ReactNode } from "react";
 
 import { Avatar } from "./app/Avatar";
-import { HostPill } from "./app/HostPill";
-import { PuffFace } from "./app/PuffFace";
 import { BadgeOf } from "./app/roleBadge";
-import { SpaceIcon } from "./app/SpaceIcon";
 import { Terminal } from "./app/Terminal";
+import { HostPill, PuffFace, SpaceIcon } from "@pufferblow/spines";
 
 interface Feature {
   icon: LucideIcon;

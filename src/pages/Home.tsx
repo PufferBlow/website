@@ -4,6 +4,7 @@ import FediversePreview from "../components/FediversePreview";
 import Features from "../components/Features";
 import { GITHUB_URL, SiteFooter, SiteNav } from "../components/SiteChrome";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { Button } from "@pufferblow/spines";
 
 function Section({ id, label, title, note, children }: { id?: string; label?: string; title: string; note?: string; children: ReactNode }) {
   return (
@@ -35,12 +36,16 @@ export default function Home() {
             Channels, voice and private calls that stay private, with other instances one handle away. Open source and self-hosted. Still in development.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="pb-button-primary !px-6 !py-3.5 hover:bg-primary-hover">
-              Follow on GitHub
-            </a>
-            <a href={`${GITHUB_URL}/tree/main/docs`} target="_blank" rel="noopener noreferrer" className="pb-button-secondary !px-6 !py-3.5 hover:bg-surface-tertiary">
-              Read the docs
-            </a>
+            <Button asChild variant="primary" className="px-6">
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                Follow on GitHub
+              </a>
+            </Button>
+            <Button asChild variant="secondary" className="px-6">
+              <a href={`${GITHUB_URL}/tree/main/docs`} target="_blank" rel="noopener noreferrer">
+                Read the docs
+              </a>
+            </Button>
           </div>
         </div>
 
@@ -63,12 +68,16 @@ export default function Home() {
               Pufferblow is in development and not ready for production use yet. The code, the docs and the roadmap are open; so is the issue tracker.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <a href={`${GITHUB_URL}/tree/main/docs/operator`} target="_blank" rel="noopener noreferrer" className="pb-button-primary !px-6 !py-3.5 hover:bg-primary-hover">
-                Operator guide
-              </a>
-              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="pb-button-secondary !px-6 !py-3.5 hover:bg-surface-tertiary">
-                Source on GitHub
-              </a>
+              <Button asChild variant="primary" className="px-6">
+                <a href={`${GITHUB_URL}/tree/main/docs/operator`} target="_blank" rel="noopener noreferrer">
+                  Operator guide
+                </a>
+              </Button>
+              <Button asChild variant="secondary" className="px-6">
+                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                  Source on GitHub
+                </a>
+              </Button>
             </div>
           </div>
         </Section>

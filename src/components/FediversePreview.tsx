@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Globe } from "lucide-react";
 
 import { Avatar } from "./app/Avatar";
-import { SpaceIcon } from "./app/SpaceIcon";
+import { Button, SpaceIcon } from "@pufferblow/spines";
 
 type Node = { host: string; name: string; people: string[]; x: number; y: number };
 
@@ -41,7 +41,7 @@ function InstanceCard({
   onSend: () => void;
 }) {
   return (
-    <button
+    <Button variant="plain"
       type="button"
       onClick={onSend}
       aria-label={`Send a message from ${node.name} (${node.host})`}
@@ -76,7 +76,7 @@ function InstanceCard({
           New message
         </span>
       )}
-    </button>
+    </Button>
   );
 }
 

@@ -35,13 +35,10 @@ import {
   X,
 } from "lucide-react";
 
-import { defaultBannerCss } from "@pufferblow/spines";
+import { defaultBannerCss, Button, Input, HostPill, PuffFace, SpaceIcon } from "@pufferblow/spines";
 import { parsePuff, puffReaction, PUFF_FACES } from "@pufferblow/spines";
 import { Avatar, CountBadge, presenceLabel, type Presence } from "./app/Avatar";
-import { HostPill } from "./app/HostPill";
-import { PuffFace } from "./app/PuffFace";
 import { BadgeOf } from "./app/roleBadge";
-import { SpaceIcon } from "./app/SpaceIcon";
 import { PufferblowMark } from "./PufferblowBrand";
 
 const HOME = "switchyard.works";
@@ -291,7 +288,7 @@ function Tile({
         aria-hidden="true"
         className={`absolute left-0 top-1/2 w-1 -translate-y-1/2 rounded-r bg-text transition-[height] duration-(--motion-base) ease-(--motion-ease-out) ${selected ? "h-9" : "h-0 group-hover/tile:h-5"}`}
       />
-      <button
+      <Button variant="plain"
         type="button"
         aria-label={label}
         title={label}
@@ -299,7 +296,7 @@ function Tile({
         className={`relative grid h-12 w-12 place-items-center font-display text-lg text-on-primary transition-[border-radius,filter] hover:rounded-[12px] hover:brightness-110 ${selected ? "rounded-[12px]" : "rounded-[14px]"} ${className}`}
       >
         {children}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -410,7 +407,7 @@ function Message({
               ([reaction, { count, mine }]) => {
                 const face = parsePuff(reaction);
                 return (
-                  <button
+                  <Button variant="plain"
                     key={reaction}
                     type="button"
                     aria-pressed={mine}
@@ -435,13 +432,13 @@ function Message({
                       pop={pops[reaction] ?? 0}
                     />
                     <span className="text-xs">{count}</span>
-                  </button>
+                  </Button>
                 );
               },
             )}
             <span className="hidden items-center gap-0.5 rounded-pill bg-surface-secondary px-1 group-hover:flex">
               {PUFF_FACES.map(({ face }) => (
-                <button
+                <Button variant="plain"
                   key={face}
                   type="button"
                   aria-label={`Add ${face} reaction`}
@@ -455,13 +452,13 @@ function Message({
                   className="grid h-7 w-7 place-items-center rounded-full hover:bg-active"
                 >
                   <PuffFace reaction={puffReaction(face)} size={18} />
-                </button>
+                </Button>
               ))}
             </span>
           </div>
         )}
       </div>
-      <button
+      <Button variant="plain"
         type="button"
         aria-label={pinned ? "Unpin message" : "Pin message"}
         aria-pressed={pinned}
@@ -469,7 +466,7 @@ function Message({
         className={`${iconButton} absolute right-3 top-0 hidden -translate-y-1/2 bg-surface-secondary shadow-popover group-hover:grid`}
       >
         <Pin size={14} aria-hidden="true" />
-      </button>
+      </Button>
     </article>
   );
 }
@@ -579,7 +576,7 @@ function HomeView() {
     <>
       <aside className="flex w-[288px] shrink-0 flex-col overflow-hidden rounded-lg bg-surface max-md:hidden">
         <div className="px-2 pt-3">
-          <button
+          <Button variant="plain"
             type="button"
             onClick={() => setView("friends")}
             aria-current={view === "friends" ? "page" : undefined}
@@ -587,12 +584,12 @@ function HomeView() {
           >
             <Users size={17} aria-hidden="true" />
             Friends
-          </button>
+          </Button>
           <div className="pb-section-label px-2.5 pb-1.5 pt-4">
             Direct Messages
           </div>
           {["grace", "margaret"].map((k) => (
-            <button
+            <Button variant="plain"
               key={k}
               type="button"
               onClick={() => setView("dm")}
@@ -609,7 +606,7 @@ function HomeView() {
                 {PEOPLE[k]!.name}
               </span>
               {PEOPLE[k]!.host !== HOME && <HostPill host={PEOPLE[k]!.host} />}
-            </button>
+            </Button>
           ))}
         </div>
       </aside>
@@ -630,7 +627,7 @@ function HomeView() {
             </h1>
             <div className="ml-3 flex gap-1">
               {(["online", "all", "pending"] as const).map((t) => (
-                <button
+                <Button variant="plain"
                   key={t}
                   type="button"
                   onClick={() => setTab(t)}
@@ -638,10 +635,10 @@ function HomeView() {
                   className={`h-8 rounded-md px-3 text-[13px] font-semibold capitalize ${tab === t ? "bg-surface-tertiary text-text" : "text-text-tertiary hover:bg-surface-secondary"}`}
                 >
                   {t}
-                </button>
+                </Button>
               ))}
             </div>
-            <button
+            <Button variant="plain"
               type="button"
               onClick={() => setAdding((a) => !a)}
               aria-expanded={adding}
@@ -653,7 +650,7 @@ function HomeView() {
                 aria-hidden="true"
               />
               Add friend
-            </button>
+            </Button>
           </header>
           {adding && (
             <form
@@ -666,19 +663,19 @@ function HomeView() {
               }}
               className="flex items-center gap-2 border-b border-border-secondary px-[18px] py-3"
             >
-              <input
+              <Input variant="plain"
                 value={handle}
                 onChange={(e) => setHandle(e.target.value)}
                 placeholder="name@instance"
                 aria-label="Handle to send a request to"
                 className="h-9 min-w-0 flex-1 rounded-md bg-surface-secondary px-3 text-sm outline-none placeholder:text-text-muted focus:shadow-[0_0_0_2px_var(--color-text)]"
               />
-              <button
+              <Button variant="plain"
                 type="submit"
                 className="pb-button-secondary !h-9 !px-4 !text-[13px]"
               >
                 Send request
-              </button>
+              </Button>
             </form>
           )}
           {sent && adding && (
@@ -716,14 +713,14 @@ function HomeView() {
                         {PEOPLE[k]!.note ?? presenceLabel(PEOPLE[k]!.status)}
                       </div>
                     </div>
-                    <button
+                    <Button variant="plain"
                       type="button"
                       onClick={() => setView("dm")}
                       aria-label={`Message ${PEOPLE[k]!.name}`}
                       className={`${iconButton} bg-surface-secondary`}
                     >
                       <MessageSquare size={15} aria-hidden="true" />
-                    </button>
+                    </Button>
                   </li>
                 ))}
               </ul>
@@ -778,21 +775,21 @@ function HomeView() {
           </div>
           <form onSubmit={sendDm} className="mx-3.5 mb-3.5 shrink-0">
             <div className="flex items-center gap-3 rounded-lg bg-surface-secondary py-1.75 pl-4 pr-2">
-              <input
+              <Input variant="plain"
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder="Message grace"
                 aria-label="Message grace"
                 className="min-w-0 flex-1 bg-transparent py-2 text-[14.5px] text-text outline-none placeholder:text-text-tertiary"
               />
-              <button
+              <Button variant="plain"
                 type="submit"
                 aria-label="Send message"
                 disabled={!draft.trim()}
                 className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-on-primary disabled:bg-surface-tertiary disabled:text-text-faint"
               >
                 <Send size={14} aria-hidden="true" />
-              </button>
+              </Button>
             </div>
           </form>
         </section>
@@ -1003,7 +1000,7 @@ export default function AppPreview() {
                 const shut = collapsed[group.group];
                 return (
                   <section key={group.group} aria-label={group.group}>
-                    <button
+                    <Button variant="plain"
                       type="button"
                       onClick={() => toggleGroup(group.group)}
                       aria-expanded={!shut}
@@ -1015,7 +1012,7 @@ export default function AppPreview() {
                         <ChevronDown size={11} aria-hidden="true" />
                       )}
                       {group.group}
-                    </button>
+                    </Button>
                     <div className="flex flex-col gap-px">
                       {group.items
                         .filter(
@@ -1031,7 +1028,7 @@ export default function AppPreview() {
                           const pings =
                             !active && "pings" in item ? item.pings : 0;
                           return (
-                            <button
+                            <Button variant="plain"
                               key={item.id}
                               type="button"
                               onClick={() => {
@@ -1051,7 +1048,7 @@ export default function AppPreview() {
                               <Icon size={16} aria-hidden="true" />
                               <span className="flex-1 truncate">{item.id}</span>
                               <CountBadge count={pings ?? 0} />
-                            </button>
+                            </Button>
                           );
                         })}
                     </div>
@@ -1060,7 +1057,7 @@ export default function AppPreview() {
               })}
 
               <section>
-                <button
+                <Button variant="plain"
                   type="button"
                   onClick={() => toggleGroup("Voice Channels")}
                   aria-expanded={!collapsed["Voice Channels"]}
@@ -1072,10 +1069,10 @@ export default function AppPreview() {
                     <ChevronDown size={11} aria-hidden="true" />
                   )}
                   Voice Channels
-                </button>
+                </Button>
                 {(!collapsed["Voice Channels"] || inVoice) && (
                   <>
-                    <button
+                    <Button variant="plain"
                       type="button"
                       aria-pressed={inVoice}
                       onClick={() => setInVoice((v) => !v)}
@@ -1087,7 +1084,7 @@ export default function AppPreview() {
                         <Users size={11} />
                         {roster.length}
                       </span>
-                    </button>
+                    </Button>
                     <ul
                       aria-label="In this call"
                       className="m-0 mb-1 ml-[22px] mt-0.5 list-none space-y-px p-0"
@@ -1177,7 +1174,7 @@ export default function AppPreview() {
                 <span className={iconButton}>
                   <Bell size={17} aria-hidden="true" />
                 </span>
-                <button
+                <Button variant="plain"
                   type="button"
                   aria-label="Pinned messages"
                   aria-pressed={showPins}
@@ -1185,11 +1182,11 @@ export default function AppPreview() {
                   className={`${iconButton} max-sm:hidden ${showPins ? "bg-surface-secondary text-text" : ""}`}
                 >
                   <Pin size={17} aria-hidden="true" />
-                </button>
+                </Button>
                 <div className="relative max-lg:hidden">
                   <label className="flex h-8 w-[170px] items-center gap-2 rounded-pill bg-surface-secondary px-3 text-[12.5px] text-text-muted focus-within:shadow-[0_0_0_2px_var(--color-text)]">
                     <Search size={14} aria-hidden="true" />
-                    <input
+                    <Input variant="plain"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       onFocus={() => setSearching(true)}
@@ -1199,14 +1196,14 @@ export default function AppPreview() {
                       className="min-w-0 flex-1 bg-transparent text-text outline-none placeholder:text-text-muted"
                     />
                     {query && (
-                      <button
+                      <Button variant="plain"
                         type="button"
                         aria-label="Clear search"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => setQuery("")}
                       >
                         <X size={13} />
-                      </button>
+                      </Button>
                     )}
                   </label>
                   {searching && !query && (
@@ -1215,7 +1212,7 @@ export default function AppPreview() {
                         Search options
                       </div>
                       {FILTERS.map((f) => (
-                        <button
+                        <Button variant="plain"
                           key={f.token}
                           type="button"
                           onMouseDown={(e) => e.preventDefault()}
@@ -1226,7 +1223,7 @@ export default function AppPreview() {
                           <span className="text-[12px] text-text-tertiary">
                             {f.hint}
                           </span>
-                        </button>
+                        </Button>
                       ))}
                     </div>
                   )}
@@ -1269,14 +1266,14 @@ export default function AppPreview() {
                       <span className="min-w-0 flex-1 truncate text-text-body">
                         {textOf(m)}
                       </span>
-                      <button
+                      <Button variant="plain"
                         type="button"
                         aria-label="Unpin"
                         onClick={() => togglePin(m.id)}
                         className="text-text-muted hover:text-text"
                       >
                         <X size={13} />
-                      </button>
+                      </Button>
                     </div>
                   ))
                 )}
@@ -1310,21 +1307,21 @@ export default function AppPreview() {
                 <span className="mb-0.75 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-surface-tertiary">
                   <Paperclip size={15} aria-hidden="true" />
                 </span>
-                <input
+                <Input variant="plain"
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder={`Message #${channel}`}
                   aria-label={`Message #${channel}`}
                   className="min-w-0 flex-1 bg-transparent py-2 text-[14.5px] leading-5 text-text outline-none placeholder:text-text-tertiary"
                 />
-                <button
+                <Button variant="plain"
                   type="submit"
                   aria-label="Send message"
                   disabled={!draft.trim()}
                   className="mb-0.75 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-on-primary disabled:bg-surface-tertiary disabled:text-text-faint"
                 >
                   <Send size={14} aria-hidden="true" />
-                </button>
+                </Button>
               </div>
             </form>
           </section>
@@ -1404,7 +1401,7 @@ export default function AppPreview() {
             <div className="truncate text-sm font-bold">{ME.name}</div>
             <div className="pb-meta truncate text-[11px]">{HOME}</div>
           </div>
-          <button
+          <Button variant="plain"
             type="button"
             className={`${iconButton} ${muted ? "text-error-text" : ""}`}
             aria-label={muted ? "Unmute microphone" : "Mute microphone"}
@@ -1413,7 +1410,7 @@ export default function AppPreview() {
             onClick={() => setMuted((m) => !m)}
           >
             {muted ? <MicOff size={16} /> : <Mic size={16} />}
-          </button>
+          </Button>
           <span className={iconButton}>
             <Headphones size={16} aria-hidden="true" />
           </span>
