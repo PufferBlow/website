@@ -26,7 +26,8 @@ export default function Privacy() {
 
       <LegalSection title="Third-party requests your browser makes">
         <p>
-          None. The fonts, pictures and the screen recording are all served from this site. Links
+          None. The fonts and drawings are all served from this site, and what you type into the app
+          screens on the home page stays in your browser. Links
           to GitHub open only when you follow them, and GitHub has its own privacy policy.
         </p>
       </LegalSection>
