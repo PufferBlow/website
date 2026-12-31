@@ -4,11 +4,14 @@
 @import "@fontsource/barlow/600.css";
 @import "@fontsource/barlow/700.css";
 @import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/barlow-condensed/700.css";
 @import "tailwindcss";
 /* The design language, shared with the app: tokens, text styles, buttons and motion. Restyle those in
    @pufferblow/spines, not here, or the site and the app drift apart. */
 @import "@pufferblow/spines/theme.css";
 @import "@pufferblow/spines/css";
+/* Tailwind skips node_modules unless told: the class names spines' components use. */
+@source "../node_modules/@pufferblow/spines/src";
 
 h1,
 h2 {
@@ -45,9 +48,22 @@ h2 {
   outline-offset: 3px;
 }
 
-/* A screenshot, the clip or a block of code. The hairline keeps dark screens from melting into the page. */
-.pb-shot {
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px var(--color-border);
+/* The rebuilt app screens (src/app-ui). As in the app, the interface is not text to select; messages are. */
+.pb-app {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  scrollbar-width: thin;
+}
+
+.pb-app :is(article, input, textarea) {
+  user-select: text;
+}
+
+.pb-app :is(button, textarea):focus-visible {
+  outline-offset: 0;
+}
+
+.pb-app textarea:focus-visible {
+  outline: none;
 }

@@ -20,15 +20,15 @@
 
 ## Overview
 
-One page that shows what Pufferblow is, with pictures of the real app and a plain list of what is missing, plus the terms and the privacy policy. It is a React + Vite app that builds to a static `dist/`.
+One page that shows what Pufferblow is, with the app's own screens rebuilt to work on the page and a plain list of what is missing, plus the terms and the privacy policy. It is a React + Vite app that builds to a static `dist/`.
 
 The documentation is not hosted here. It lives in [`pufferblow/docs`](https://github.com/PufferBlow/pufferblow/tree/main/docs), and the site links to it.
 
 ### Rules for what the page says
 
-- **Show the real app.** Every picture is the client signed in to a running server. Do not draw mock-ups of it. People and messages may be made up; screens may not.
+- **Show the app as it is.** The screens are live, not pictures or recordings. They are in `src/app-ui/` and copy the client's layout, wording and classes. Do not draw a screen or a control the client doesn't have. People and messages may be made up. A control that isn't rebuilt is drawn but can't be pressed (`Still` in `parts.tsx`).
 - **Claim only what is built.** The list under "Implemented" in the [roadmap](https://github.com/PufferBlow/pufferblow/blob/main/docs/roadmap.md) is the reference. When something on the page's "What it doesn't have yet" list ships, take it off.
-- **Retake the pictures when the app changes.** They are in `public/shots/`; their sizes are in `src/components/Shot.tsx`.
+- **Follow the client.** When one of these screens changes in the [client](https://github.com/PufferBlow/client), change it here too, and retake `public/og-image.png`, the picture that link previews show.
 
 ---
 
@@ -119,10 +119,10 @@ Produces a fully static `dist/`. Serve it with any static host — Caddy, nginx,
 ```
 website/
 ├── public/
-│   ├── shots/                  Screenshots of the app, and the recording at the top of the page
 │   └── (favicons, manifest, og-image, sitemap, robots, security.txt)
 ├── src/
-│   ├── components/             SiteChrome (nav, footer), Shot (a screenshot), LegalShell, PufferblowBrand
+│   ├── app-ui/                 The app's screens, rebuilt for the page, and the made-up people in them
+│   ├── components/             SiteChrome (nav, footer), LegalShell, PufferblowBrand
 │   ├── hooks/                  Small browser-side hooks
 │   ├── pages/                  One file per route (Home, Terms, Privacy, NotFound)
 │   ├── app.css                 Page base styles (tokens, text and buttons come from @pufferblow/spines)
