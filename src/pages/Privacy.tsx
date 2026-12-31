@@ -4,20 +4,20 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 export default function Privacy() {
   useDocumentTitle(
     "Privacy Policy — Pufferblow",
-    "How the Pufferblow marketing site handles requests, downloads, and third-party calls.",
+    "What the Pufferblow website collects, and what it does not.",
   );
 
   return (
-    <LegalShell eyebrow="Legal" title="Privacy Policy" updated="2026-05-18">
+    <LegalShell title="Privacy Policy" updated="2026-12-31">
       <p>
-        This policy covers <strong>this marketing website only</strong>. It does not cover any
-        Pufferblow instance you join — each instance is run by its own operator and has its own
+        This policy covers <strong>this website only</strong>. It does not cover any
+        Pufferblow server you join: each instance is run by its own operator and has its own
         data policy.
       </p>
 
       <LegalSection title="What this site collects">
         <p>
-          This site is a static download portal. We do not run analytics scripts, set advertising
+          This site is a set of static pages. We do not run analytics scripts, set advertising
           cookies, or build behavioral profiles. Standard web server access logs may briefly
           record IP addresses and user-agent strings for operational and abuse-prevention
           purposes.
@@ -26,29 +26,15 @@ export default function Privacy() {
 
       <LegalSection title="Third-party requests your browser makes">
         <p>
-          To load the page and the download list, your browser contacts a small number of third
-          parties:
-        </p>
-        <ul className="list-disc space-y-1 pl-6">
-          <li>
-            <strong>GitHub</strong> — the download page fetches the public Releases API and links
-            directly to release binaries hosted on GitHub.
-          </li>
-          <li>
-            <strong>Google Fonts</strong> — fonts are loaded from <code>fonts.googleapis.com</code>{" "}
-            and <code>fonts.gstatic.com</code>.
-          </li>
-        </ul>
-        <p>
-          Those services have their own privacy policies and may log the request. We don't pass
-          them any information beyond what your browser sends automatically.
+          None. The fonts, pictures and the screen recording are all served from this site. Links
+          to GitHub open only when you follow them, and GitHub has its own privacy policy.
         </p>
       </LegalSection>
 
       <LegalSection title="Cookies">
         <p>
-          This site does not set cookies. (An individual Pufferblow instance you sign into has its
-          own session cookies — those are scoped to that instance, not to this site.)
+          This site does not set cookies. (An individual Pufferblow server you sign into keeps its
+          own sign-in data, which is scoped to that instance, not to this site.)
         </p>
       </LegalSection>
 
