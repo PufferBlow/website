@@ -323,7 +323,7 @@ export function ChatScreen({ me = "inez", lively = false, className, label }: { 
           </aside>
 
           <section aria-label={`#${channelId}`} className="flex min-h-0 min-w-0 flex-1 flex-col rounded-lg bg-surface">
-            <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border-secondary px-[18px]">
+            <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border-secondary px-[18px] @max-md:gap-2 @max-md:px-3">
               <button type="button" aria-label={drawer ? "Hide channels" : "Show channels"} aria-expanded={drawer} onClick={() => setDrawer((v) => !v)} className="hidden h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-md text-text-tertiary transition-colors hover:bg-surface-secondary hover:text-text @max-3xl:grid">
                 <Menu size={18} aria-hidden="true" />
               </button>
@@ -331,9 +331,11 @@ export function ChatScreen({ me = "inez", lively = false, className, label }: { 
               <p className="m-0 truncate text-xl font-semibold">{channelId}</p>
               <p className="m-0 min-w-0 flex-1 truncate text-sm text-text-tertiary @max-xl:hidden">{channel.topic}</p>
               <div className="ml-auto flex shrink-0 items-center gap-1">
-                <MuteIcon />
-                <PinIcon />
-                <HeaderSearch label={`#${channelId}`} />
+                <span className="flex gap-1 @max-md:hidden">
+                  <MuteIcon />
+                  <PinIcon />
+                </span>
+                <HeaderSearch label={`#${channelId}`} className="@max-4xl:hidden" />
                 <button
                   type="button"
                   aria-label="Member list"
@@ -363,6 +365,8 @@ export function ChatScreen({ me = "inez", lively = false, className, label }: { 
           )}
         </div>
 
+        {/* Where the member list lies over its own button, pressing beside it closes it. */}
+        {membersOpen && <div aria-hidden="true" onClick={() => setMembersOpen(false)} className="absolute inset-0 z-[15] bg-background/60 @5xl:hidden" />}
         {drawer && <div aria-hidden="true" onClick={() => setDrawer(false)} className="absolute inset-0 z-20 bg-background/60 @3xl:hidden" />}
 
         <div ref={dock} className="absolute bottom-2 left-2 z-10 w-[352px] max-w-[calc(100%-1rem)] rounded-lg bg-surface-secondary shadow-modal">

@@ -25,7 +25,7 @@ function Words({ title, note }: { title: string; note: string }) {
 export function RolesScreen() {
   return (
     <AppFrame label="The Roles screen of the control panel">
-      <div className="flex flex-col gap-6 bg-surface px-5 py-8 text-text-tertiary @2xl:px-6">
+      <div className="flex flex-col gap-6 bg-surface px-3 py-[22px] @xl:px-5 @xl:py-8 text-text-tertiary @2xl:px-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <p className="pb-display m-0">Roles</p>
@@ -37,7 +37,7 @@ export function RolesScreen() {
           </Still>
         </div>
 
-        <div className="flex items-center gap-[18px] rounded-lg bg-background-secondary px-6 py-[22px]">
+        <div className="flex items-center gap-[18px] rounded-lg bg-background-secondary px-4 py-3.5 @xl:px-6 @xl:py-[22px]">
           <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-tertiary text-text">
             <Users size={20} />
           </span>
@@ -49,7 +49,7 @@ export function RolesScreen() {
           <p className="pb-title m-0">Your roles</p>
           <ul className="m-0 flex list-none flex-col rounded-lg bg-background-secondary p-2">
             {ROWS.map(({ role, note, people }) => (
-              <li key={role.name} className="flex items-center gap-[18px] px-4 py-[18px]">
+              <li key={role.name} className="flex items-center gap-[18px] px-2 py-2.5 @xl:px-4 @xl:py-[18px]">
                 <RoleBadge badge={role.badge} size={44} />
                 <Words title={role.name} note={note} />
                 <span aria-hidden="true" className="flex shrink-0 pl-2 @max-2xl:hidden">

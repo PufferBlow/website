@@ -19,19 +19,19 @@ const link = "text-text underline decoration-text-muted underline-offset-4 trans
 
 function Section({ id, title, text, children }: { id: string; title: string; text: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} className="mt-28 scroll-mt-24 sm:mt-36">
+    <section id={id} className="mt-20 scroll-mt-24 sm:mt-36">
       <h2 className="m-0 text-3xl sm:text-5xl">{title}</h2>
       <p className="m-0 mt-4 max-w-2xl text-base leading-relaxed text-text-secondary sm:text-lg">{text}</p>
-      <div className="mt-10">{children}</div>
+      <div className="mt-7 sm:mt-10">{children}</div>
     </section>
   );
 }
 
-function Code({ title, children }: { title: string; children: string }) {
+function Code({ title, wrap = false, children }: { title: string; /** Commands may break over lines on a phone. Code may not. */ wrap?: boolean; children: string }) {
   return (
     <figure className="m-0 min-w-0 overflow-hidden rounded-xl bg-surface shadow-[0_0_0_1px_var(--color-border)]">
       <figcaption className="border-b border-border-secondary px-4 py-2.5 font-mono text-[13px] text-text-tertiary">{title}</figcaption>
-      <pre tabIndex={0} className="m-0 overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-text-body sm:text-sm">
+      <pre tabIndex={0} className={`m-0 overflow-x-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-text-body sm:text-sm ${wrap ? "max-sm:whitespace-pre-wrap max-sm:[overflow-wrap:anywhere]" : ""}`}>
         <code>{children}</code>
       </pre>
     </figure>
@@ -66,8 +66,8 @@ export default function Home() {
     <div className="min-h-screen bg-background text-text">
       <SiteNav />
 
-      <main className="mx-auto max-w-6xl px-4 pb-28 pt-16 sm:px-6 lg:px-8 lg:pt-24">
-        <h1 className="pb-display m-0 max-w-4xl !text-5xl !leading-[1.05] sm:!text-6xl lg:!text-7xl">Your community, on a server you own.</h1>
+      <main className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pb-28 sm:pt-16 lg:px-8 lg:pt-24">
+        <h1 className="pb-display m-0 max-w-4xl text-balance !text-[2.6rem] !leading-[1.08] sm:!text-6xl sm:!leading-[1.05] lg:!text-7xl">Your community, on a server you own.</h1>
         <p className="m-0 mt-6 max-w-2xl text-lg leading-relaxed text-text-body sm:text-xl">
           Pufferblow is open-source chat and voice that you host yourself. It is still in development.
         </p>
@@ -81,17 +81,18 @@ export default function Home() {
         </div>
 
         {/* As wide as the window allows, up to the size the app opens at. */}
-        <figure className="relative left-1/2 m-0 mt-14 w-[min(100vw-2rem,1360px)] -translate-x-1/2">
-          <ChatScreen lively label="Pufferblow's main screen, open on a channel" className="h-[min(850px,max(600px,calc(100svh-100px)))]" />
+        <figure className="relative left-1/2 m-0 mt-10 w-[min(100%,1360px)] sm:mt-14 sm:w-[min(100vw-2rem,1360px)] -translate-x-1/2">
+          <ChatScreen lively label="Pufferblow's main screen, open on a channel" className="h-[min(850px,max(540px,calc(100svh-100px)))]" />
           <figcaption className="mt-4 text-sm text-text-tertiary">
             The app’s screens, rebuilt to work on this page. Open a channel, write something, join the Boathouse, press someone’s name. The people are made up and nothing you type is sent.
           </figcaption>
         </figure>
 
         <Section id="profiles" title="People look like themselves" text="Pick a fish, colours, a frame, a banner and a font for your name. Or upload your own pictures.">
-          <ul className="m-0 grid list-none items-start gap-6 p-0 sm:grid-cols-3">
+          {/* On a phone the cards are a row to swipe through, with the next one peeking in. */}
+          <ul className="-mx-4 my-0 flex list-none snap-x snap-mandatory scroll-px-4 items-start gap-4 overflow-x-auto px-4 pb-8 pt-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:p-0">
             {[PEOPLE.inez, PEOPLE.maya, PEOPLE.theo].map((person) => (
-              <li key={person.name} className="mx-auto w-full max-w-[300px]">
+              <li key={person.name} className="shrink-0 snap-start sm:mx-auto sm:w-full sm:max-w-[300px]">
                 <ProfileCard person={person} />
               </li>
             ))}
@@ -100,7 +101,7 @@ export default function Home() {
 
         <Section id="your-server" title="So does your server" text="Choose its colours, banner and icon. Make roles with their own badge, and decide what each one may do.">
           <div className="grid gap-6">
-            <AppearanceScreen className="h-[760px]" />
+            <AppearanceScreen className="sm:h-[760px]" />
             <RolesScreen />
           </div>
         </Section>
@@ -111,7 +112,7 @@ export default function Home() {
           text="Inez has an account on tidepool.example and Lena has one on kelp.example. These are their two screens. Write on one and it arrives on the other."
         >
           <TwoServers />
-          <p className="m-0 mb-10 mt-20 max-w-2xl text-base leading-relaxed text-text-secondary sm:text-lg">
+          <p className="m-0 mb-7 mt-14 max-w-2xl sm:mb-10 sm:mt-20 text-base leading-relaxed text-text-secondary sm:text-lg">
             You decide which servers yours talks to: any of them, only the ones you approve, or none. You can block one at any time.
           </p>
           <PeersScreen />
@@ -140,7 +141,7 @@ export default function Home() {
         >
           <div className="grid items-center gap-6 lg:grid-cols-2">
             <Code title="tidekeeper.py">{BOT}</Code>
-            <BotScene className="h-[560px] min-w-0" />
+            <BotScene className="h-[480px] min-w-0 sm:h-[560px]" />
           </div>
         </Section>
 
@@ -157,7 +158,7 @@ export default function Home() {
             </>
           }
         >
-          <Code title="your server">{INSTALL}</Code>
+          <Code title="your server" wrap>{INSTALL}</Code>
         </Section>
       </main>
 

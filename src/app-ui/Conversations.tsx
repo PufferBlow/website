@@ -78,10 +78,10 @@ export function TwoServers() {
     { me: "lena", peer: "inez", people: kelp, messages: there, mine: setThere, theirs: setHere, caption: "Lena, on kelp.example" },
   ] as const;
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
       {sides.map(({ me, peer, people, messages, mine, theirs, caption }) => (
         <figure key={me} className="m-0 min-w-0">
-          <AppFrame label={`${caption}: the conversation with ${peer}`} className="h-[680px]">
+          <AppFrame label={`${caption}: the conversation with ${peer}`} className="h-[264px] sm:h-[680px]">
             <div className="flex h-full flex-col bg-surface">
               <PeerHeader peer={people[peer]} remote />
               <Chat
@@ -106,7 +106,7 @@ export function TwoServers() {
               />
             </div>
           </AppFrame>
-          <figcaption className="mt-3 text-sm text-text-tertiary">{caption}</figcaption>
+          <figcaption className="mt-2 text-sm sm:mt-3 text-text-tertiary">{caption}</figcaption>
         </figure>
       ))}
     </div>
@@ -161,7 +161,7 @@ export function CallScene() {
 
   return (
     <div className="grid items-center gap-6 lg:grid-cols-[3fr_2fr]">
-      <AppFrame frameRef={frame} label="A call between Inez and Theo, above their messages" className="h-[720px]">
+      <AppFrame frameRef={frame} label="A call between Inez and Theo, above their messages" className="h-[580px] sm:h-[720px]">
         <div className="flex h-full flex-col bg-surface">
           <PeerHeader peer={theo} remote={false} onCall={start} />
           {call && (
