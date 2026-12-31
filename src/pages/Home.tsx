@@ -9,11 +9,10 @@ import { PeersScreen } from "../app-ui/PeersScreen";
 import { PEOPLE } from "../app-ui/people";
 import { ProfileCard } from "../app-ui/ProfileCard";
 import { RolesScreen } from "../app-ui/RolesScreen";
-import { GITHUB_URL, SiteFooter, SiteNav } from "../components/SiteChrome";
+import { GITHUB_URL, ROADMAP_URL, SiteFooter, SiteNav } from "../components/SiteChrome";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 const INSTALL_URL = `${GITHUB_URL}/blob/main/docs/user/install.md`;
-const ROADMAP_URL = `${GITHUB_URL}/blob/main/docs/roadmap.md`;
 const SDK_URL = "https://github.com/pufferblow/pypufferblow";
 
 const link = "text-text underline decoration-text-muted underline-offset-4 transition-colors hover:decoration-text";
@@ -39,17 +38,6 @@ function Code({ title, children }: { title: string; children: string }) {
   );
 }
 
-// What someone deciding today has to know. Keep it in step with docs/roadmap.md in the server repository.
-const NOT_YET: { what: string; detail: string }[] = [
-  { what: "A stable release", detail: "The server is at 0.0.1-beta. Things break between versions, so don’t move a community here yet." },
-  { what: "Downloads", detail: "There is no installer to download. You build the desktop or web client from its source." },
-  { what: "End-to-end encrypted messages", detail: "Messages are encrypted in the database, but the server holds the keys, so whoever runs it can read them." },
-  { what: "Channels across servers", detail: "Direct messages and follows travel between servers. Channels stay on the server they were made on." },
-  { what: "Group direct messages", detail: "Direct messages are between two people." },
-  { what: "Phone apps", detail: "The web client fits a phone screen. There is no app for Android or iOS." },
-  { what: "HTTPS out of the box", detail: "You put your own reverse proxy in front of the server." },
-];
-
 const BOT = `from pypufferblow import Bot, BotOptions
 
 bot = Bot(BotOptions(
@@ -71,7 +59,7 @@ docker compose --env-file .env -f docker-compose.prod.server.yml up -d --build`;
 export default function Home() {
   useDocumentTitle(
     "Pufferblow: a community server you run yourself",
-    "Pufferblow is open-source chat and voice for communities, on a server you run. See the real app, and what it can't do yet.",
+    "Pufferblow is open-source chat and voice for communities, on a server you run. Try the app's screens on the page.",
   );
 
   return (
@@ -87,8 +75,8 @@ export default function Home() {
           <a href={INSTALL_URL} className="pb-button-primary !px-6 !py-3.5 hover:bg-primary-hover">
             Set up a server
           </a>
-          <a href="#not-yet" className="pb-button-secondary !px-6 !py-3.5 hover:bg-surface-tertiary">
-            What’s missing
+          <a href={ROADMAP_URL} className="pb-button-secondary !px-6 !py-3.5 hover:bg-surface-tertiary">
+            Read the roadmap
           </a>
         </div>
 
@@ -132,7 +120,7 @@ export default function Home() {
         <Section
           id="calls"
           title="Private one-to-one calls"
-          text="Calls between two people are end-to-end encrypted. Read the safety number to each other to check that nobody is in between. Voice channels are not end-to-end encrypted."
+          text="Calls between two people are end-to-end encrypted. Read the safety number to each other to check that nobody is in between."
         >
           <CallScene />
         </Section>
@@ -155,31 +143,6 @@ export default function Home() {
             <BotScene className="h-[560px] min-w-0" />
           </div>
         </Section>
-
-        <div className="mt-28 grid gap-14 sm:mt-36 lg:grid-cols-[1fr_375px] lg:gap-16">
-          <section id="not-yet" className="scroll-mt-24">
-            <h2 className="m-0 text-3xl sm:text-5xl">What it doesn’t have yet</h2>
-            <dl className="m-0 mt-8">
-              {NOT_YET.map(({ what, detail }) => (
-                <div key={what} className="grid gap-1 border-t border-border-secondary py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
-                  <dt className="font-semibold text-text">{what}</dt>
-                  <dd className="m-0 leading-relaxed text-text-secondary">{detail}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="m-0 mt-4 text-text-secondary">
-              The{" "}
-              <a className={link} href={ROADMAP_URL}>
-                roadmap
-              </a>{" "}
-              has the full list of what is built, half built and planned.
-            </p>
-          </section>
-          <figure className="m-0 mx-auto w-full max-w-[375px]">
-            <ChatScreen me="priya" label="The web client in a phone-sized window" className="h-[640px]" />
-            <figcaption className="mt-3 text-sm text-text-tertiary">The web client at phone size</figcaption>
-          </figure>
-        </div>
 
         <Section
           id="run"

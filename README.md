@@ -20,14 +20,14 @@
 
 ## Overview
 
-One page that shows what Pufferblow is, with the app's own screens rebuilt to work on the page and a plain list of what is missing, plus the terms and the privacy policy. It is a React + Vite app that builds to a static `dist/`.
+One page that shows what Pufferblow is, with the app's own screens rebuilt to work on the page, plus the terms and the privacy policy. It is a React + Vite app that builds to a static `dist/`.
 
 The documentation is not hosted here. It lives in [`pufferblow/docs`](https://github.com/PufferBlow/pufferblow/tree/main/docs), and the site links to it.
 
 ### Rules for what the page says
 
 - **Show the app as it is.** The screens are live, not pictures or recordings. They are in `src/app-ui/` and copy the client's layout, wording and classes. Do not draw a screen or a control the client doesn't have. People and messages may be made up. A control that isn't rebuilt is drawn but can't be pressed (`Still` in `parts.tsx`).
-- **Claim only what is built.** The list under "Implemented" in the [roadmap](https://github.com/PufferBlow/pufferblow/blob/main/docs/roadmap.md) is the reference. When something on the page's "What it doesn't have yet" list ships, take it off.
+- **Claim only what is built.** The list under "Implemented" in the [roadmap](https://github.com/PufferBlow/pufferblow/blob/main/docs/roadmap.md) is the reference. The page doesn't list what is missing or planned; it links to the roadmap.
 - **Follow the client.** When one of these screens changes in the [client](https://github.com/PufferBlow/client), change it here too, and retake `public/og-image.png`, the picture that link previews show.
 
 ---

@@ -6,6 +6,8 @@ export const GITHUB_URL = "https://github.com/pufferblow/pufferblow";
 
 export const DOCS_URL = `${GITHUB_URL}/tree/main/docs`;
 
+export const ROADMAP_URL = `${GITHUB_URL}/blob/main/docs/roadmap.md`;
+
 const navLink =
   "rounded-md px-3 py-2 text-sm text-text-secondary transition-colors hover:bg-hover hover:text-text";
 
@@ -38,6 +40,9 @@ export function SiteFooter() {
         <div className="flex flex-wrap gap-5">
           <a href={GITHUB_URL} className={link}>
             Source
+          </a>
+          <a href={ROADMAP_URL} className={link}>
+            Roadmap
           </a>
           <Link to="/terms" className={link}>
             Terms
