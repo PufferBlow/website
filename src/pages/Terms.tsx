@@ -4,24 +4,21 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 export default function Terms() {
   useDocumentTitle(
     "Terms & Conditions — Pufferblow",
-    "Terms and conditions governing use of the Pufferblow website and desktop client.",
+    "Terms and conditions governing use of the Pufferblow website.",
   );
 
   return (
-    <LegalShell eyebrow="Legal" title="Terms & Conditions" updated="2026-05-18">
+    <LegalShell title="Terms & Conditions" updated="2026-12-31">
       <p>
-        These terms govern your use of this website and the Pufferblow desktop client distributed
-        from it. Pufferblow is open-source software licensed under the GNU GPL v3.0. The terms
-        below cover the website and download portal; the software itself is governed by its
-        license.
+        These terms govern your use of this website. Pufferblow itself is open-source software under
+        the GNU GPL v3.0, and that license governs the software.
       </p>
 
       <LegalSection title="1. The software">
         <p>
           Pufferblow is provided as free, open-source software under the GPL-3.0 license. The
           license — not these terms — governs your rights to copy, modify, run, and redistribute
-          the source code and binaries. A copy of the license ships with every release and is
-          available in the project repository.
+          the software. A copy of the license is in the project repository.
         </p>
       </LegalSection>
 
@@ -46,11 +43,10 @@ export default function Terms() {
         </p>
       </LegalSection>
 
-      <LegalSection title="4. Downloads & binaries">
+      <LegalSection title="4. Getting the software">
         <p>
-          Binary releases are published on GitHub and downloaded directly from there. This website
-          links to those release artifacts; we don't re-host or modify them. Always verify
-          signatures or hashes if you need stronger supply-chain guarantees.
+          This website does not host the software. It links to the source code on GitHub, which is
+          where you get it.
         </p>
       </LegalSection>
 
