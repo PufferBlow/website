@@ -254,12 +254,15 @@ export function ChatScreen({ me = "inez", lively = false, className, label }: { 
   const openPerson = (id: PersonId, from: HTMLElement) => {
     const box = frame.current?.getBoundingClientRect();
     if (!box) return;
+    // The screen may be drawn smaller than it is. The card is placed in the screen's own pixels.
+    const scale = box.width / frame.current!.offsetWidth;
+    const width = box.width / scale;
     const at = from.getBoundingClientRect();
-    const right = at.right - box.left + 8;
-    const left = right + 300 > box.width - 8 ? at.left - box.left - 308 : right;
+    const right = (at.right - box.left) / scale + 8;
+    const left = right + 300 > width - 8 ? (at.left - box.left) / scale - 308 : right;
     setCard({
       id,
-      style: { left: Math.max(8, Math.min(left, box.width - 308)), top: Math.max(8, Math.min(at.top - box.top, box.height - 440)) },
+      style: { left: Math.max(8, Math.min(left, width - 308)), top: Math.max(8, Math.min((at.top - box.top) / scale, box.height / scale - 440)) },
     });
   };
 

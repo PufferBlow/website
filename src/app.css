@@ -67,3 +67,10 @@ h2 {
 .pb-app textarea:focus-visible {
   outline: none;
 }
+
+/* Safari on iPad zooms the page into any field with smaller text than this. */
+@media (pointer: coarse) {
+  .pb-app :is(input, textarea) {
+    font-size: 16px;
+  }
+}
