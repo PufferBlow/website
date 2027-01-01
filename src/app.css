@@ -68,20 +68,9 @@ h2 {
   outline: none;
 }
 
-/* Safari on iPhone zooms the page into any field with smaller text than this, and stays there. */
+/* Safari on iPad zooms the page into any field with smaller text than this. */
 @media (pointer: coarse) {
   .pb-app :is(input, textarea) {
     font-size: 16px;
-  }
-
-  /* Room for a thumb around the small switches. */
-  .pb-app [role="switch"] {
-    position: relative;
-  }
-
-  .pb-app [role="switch"]::before {
-    content: "";
-    position: absolute;
-    inset: -12px -8px;
   }
 }

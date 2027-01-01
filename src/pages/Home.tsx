@@ -9,6 +9,7 @@ import { PeersScreen } from "../app-ui/PeersScreen";
 import { PEOPLE } from "../app-ui/people";
 import { ProfileCard } from "../app-ui/ProfileCard";
 import { RolesScreen } from "../app-ui/RolesScreen";
+import { Scaled } from "../app-ui/Scaled";
 import { GITHUB_URL, ROADMAP_URL, SiteFooter, SiteNav } from "../components/SiteChrome";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
@@ -82,9 +83,12 @@ export default function Home() {
 
         {/* As wide as the window allows, up to the size the app opens at. */}
         <figure className="relative left-1/2 m-0 mt-10 w-[min(100%,1360px)] sm:mt-14 sm:w-[min(100vw-2rem,1360px)] -translate-x-1/2">
-          <ChatScreen lively label="Pufferblow's main screen, open on a channel" className="h-[min(850px,max(540px,calc(100svh-100px)))]" />
+          <Scaled width={1120} label="Pufferblow's main screen, open on a channel">
+            <ChatScreen lively label="Pufferblow's main screen, open on a channel" className="h-[700px] lg:h-[min(850px,max(600px,calc(100svh-100px)))]" />
+          </Scaled>
           <figcaption className="mt-4 text-sm text-text-tertiary">
-            The app’s screens, rebuilt to work on this page. Open a channel, write something, join the Boathouse, press someone’s name. The people are made up and nothing you type is sent.
+            <span className="lg:hidden">The app on a desktop, scaled to your screen. On a computer you can try it on this page. The people are made up.</span>
+            <span className="max-lg:hidden">The app’s screens, rebuilt to work on this page. Open a channel, write something, join the Boathouse, press someone’s name. The people are made up and nothing you type is sent.</span>
           </figcaption>
         </figure>
 
@@ -101,21 +105,32 @@ export default function Home() {
 
         <Section id="your-server" title="So does your server" text="Choose its colours, banner and icon. Make roles with their own badge, and decide what each one may do.">
           <div className="grid gap-6">
-            <AppearanceScreen className="sm:h-[760px]" />
-            <RolesScreen />
+            <Scaled width={960} label="The Appearance screen of the control panel">
+              <AppearanceScreen className="h-[760px]" />
+            </Scaled>
+            <Scaled width={960} label="The Roles screen of the control panel">
+              <RolesScreen />
+            </Scaled>
           </div>
         </Section>
 
         <Section
           id="federation"
           title="Two servers, one conversation"
-          text="Inez has an account on tidepool.example and Lena has one on kelp.example. These are their two screens. Write on one and it arrives on the other."
+          text={
+            <>
+              Inez has an account on tidepool.example and Lena has one on kelp.example. These are their two screens. <span className="lg:hidden">What one writes arrives on the other.</span>
+              <span className="max-lg:hidden">Write on one and it arrives on the other.</span>
+            </>
+          }
         >
           <TwoServers />
           <p className="m-0 mb-7 mt-14 max-w-2xl sm:mb-10 sm:mt-20 text-base leading-relaxed text-text-secondary sm:text-lg">
             You decide which servers yours talks to: any of them, only the ones you approve, or none. You can block one at any time.
           </p>
-          <PeersScreen />
+          <Scaled width={960} label="The Peers screen of the control panel">
+            <PeersScreen />
+          </Scaled>
         </Section>
 
         <Section
@@ -135,13 +150,15 @@ export default function Home() {
               <a className={link} href={SDK_URL}>
                 Python SDK
               </a>
-              , and its commands show up when people type a slash. Run this one.
+              , and its commands show up when people type a slash.<span className="max-lg:hidden"> Run this one.</span>
             </>
           }
         >
           <div className="grid items-center gap-6 lg:grid-cols-2">
             <Code title="tidekeeper.py">{BOT}</Code>
-            <BotScene className="h-[480px] min-w-0 sm:h-[560px]" />
+            <Scaled width={520} label="A channel in the app, with the bot's command offered over the message box">
+              <BotScene className="h-[400px] lg:h-[560px]" />
+            </Scaled>
           </div>
         </Section>
 

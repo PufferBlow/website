@@ -96,7 +96,7 @@ function Reactions({ message, me, onReact }: { message: Message; me: PersonId; o
               if (!mine) setPops((p) => ({ ...p, [face]: (p[face] ?? 0) + 1 }));
               onReact(face);
             }}
-            className={`flex h-7 cursor-pointer items-center gap-1.5 rounded-pill pointer-coarse:h-8 pl-1.5 pr-2.5 text-xs font-semibold transition-colors duration-(--motion-fast) ${mine ? "bg-text text-on-primary" : "bg-surface-secondary text-text-body shadow-[inset_0_0_0_1px_rgba(242,242,242,0.08)] hover:bg-surface-tertiary"}`}
+            className={`flex h-7 cursor-pointer items-center gap-1.5 rounded-pill pl-1.5 pr-2.5 text-xs font-semibold transition-colors duration-(--motion-fast) ${mine ? "bg-text text-on-primary" : "bg-surface-secondary text-text-body shadow-[inset_0_0_0_1px_rgba(242,242,242,0.08)] hover:bg-surface-tertiary"}`}
           >
             <PuffFace reaction={puffReaction(face)} size={18} pop={pops[face] ?? 0} />
             {people.length}
@@ -235,10 +235,7 @@ function CommandForm({ onRun, onClose }: { onRun: (day: string) => void; onClose
   const [day, setDay] = useState("");
   const id = useId();
   const field = useRef<HTMLInputElement>(null);
-  // On a touch screen this would bring up the keyboard, over the button to press.
-  useEffect(() => {
-    if (!window.matchMedia("(pointer: coarse)").matches) field.current?.focus({ preventScroll: true });
-  }, []);
+  useEffect(() => field.current?.focus({ preventScroll: true }), []);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     onRun(day.trim() || "today");
@@ -439,7 +436,7 @@ export function Chat({ me, target, messages, onSend, onReact, onPerson, onComman
                 aria-label={`Message ${target}`}
                 className="min-w-0 flex-1 resize-none overflow-hidden bg-transparent py-2 text-sm leading-5 text-text outline-none placeholder:truncate placeholder:text-text-tertiary"
               />
-              <Still className="grid h-9 w-9 shrink-0 place-items-center @max-md:hidden">
+              <Still className="grid h-9 w-9 shrink-0 place-items-center">
                 <Smile size={18} />
               </Still>
               <button type="submit" aria-label="Send message" disabled={!text.trim()} className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-md bg-primary text-on-primary transition-[background-color,color,transform] active:scale-95 disabled:cursor-default disabled:bg-transparent disabled:text-text-muted">

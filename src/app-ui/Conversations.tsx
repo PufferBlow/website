@@ -6,6 +6,7 @@ import { Chat, newMessage, toggleReaction, type Message } from "./Chat";
 import { TIDE_GAUGE } from "./messages";
 import { AppFrame, Avatar, clock, HeaderIcon, HeaderSearch, MuteIcon, nameStyle, PinIcon, Still, useLater, useSeen } from "./parts";
 import { ON_KELP, PEOPLE, type Person } from "./people";
+import { Scaled } from "./Scaled";
 
 /** The line over a conversation: who it is with, and what can be done about them. */
 function PeerHeader({ peer, remote, onCall }: { peer: Person; remote: boolean; onCall?: () => void }) {
@@ -78,38 +79,44 @@ export function TwoServers() {
     { me: "lena", peer: "inez", people: kelp, messages: there, mine: setThere, theirs: setHere, caption: "Lena, on kelp.example" },
   ] as const;
   return (
-    <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
-      {sides.map(({ me, peer, people, messages, mine, theirs, caption }) => (
-        <figure key={me} className="m-0 min-w-0">
-          <AppFrame label={`${caption}: the conversation with ${peer}`} className="h-[264px] sm:h-[680px]">
-            <div className="flex h-full flex-col bg-surface">
-              <PeerHeader peer={people[peer]} remote />
-              <Chat
-                me={me}
-                target={`@${peer}`}
-                messages={messages}
-                people={people}
-                day="31 December 2026"
-                intro={
-                  <Beginning peer={people[peer]} remote>
-                    <Still className="pb-button-primary flex h-9 items-center gap-2 !px-3">
-                      <UserPlus size={15} />
-                      Add friend
-                    </Still>
-                  </Beginning>
-                }
-                onSend={(text, replyTo) => {
-                  const message = newMessage({ from: me, at: clock(), text, replyTo });
-                  mine((now) => [...now, message]);
-                  later(() => theirs((now) => [...now, message]), 500);
-                }}
-              />
-            </div>
-          </AppFrame>
-          <figcaption className="mt-2 text-sm sm:mt-3 text-text-tertiary">{caption}</figcaption>
-        </figure>
-      ))}
-    </div>
+    <>
+      <Scaled width={1000} label="The same conversation on two servers: Inez sees it on tidepool.example, Lena on kelp.example">
+        <div className="grid grid-cols-2 gap-6">
+          {sides.map(({ me, peer, people, messages, mine, theirs, caption }) => (
+            <AppFrame key={me} label={`${caption}: the conversation with ${peer}`} className="h-[680px]">
+              <div className="flex h-full flex-col bg-surface">
+                <PeerHeader peer={people[peer]} remote />
+                <Chat
+                  me={me}
+                  target={`@${peer}`}
+                  messages={messages}
+                  people={people}
+                  day="31 December 2026"
+                  intro={
+                    <Beginning peer={people[peer]} remote>
+                      <Still className="pb-button-primary flex h-9 items-center gap-2 !px-3">
+                        <UserPlus size={15} />
+                        Add friend
+                      </Still>
+                    </Beginning>
+                  }
+                  onSend={(text, replyTo) => {
+                    const message = newMessage({ from: me, at: clock(), text, replyTo });
+                    mine((now) => [...now, message]);
+                    later(() => theirs((now) => [...now, message]), 500);
+                  }}
+                />
+              </div>
+            </AppFrame>
+          ))}
+        </div>
+      </Scaled>
+      <div className="mt-3 grid grid-cols-2 gap-3 text-sm text-text-tertiary max-sm:text-xs lg:gap-6">
+        {sides.map(({ caption }) => (
+          <span key={caption}>{caption}</span>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -160,74 +167,82 @@ export function CallScene() {
   };
 
   return (
-    <div className="grid items-center gap-6 lg:grid-cols-[3fr_2fr]">
-      <AppFrame frameRef={frame} label="A call between Inez and Theo, above their messages" className="h-[580px] sm:h-[720px]">
-        <div className="flex h-full flex-col bg-surface">
-          <PeerHeader peer={theo} remote={false} onCall={start} />
-          {call && (
-            <div role="group" aria-label="Call with theo" className="flex shrink-0 flex-col items-center gap-4 border-b border-border-secondary bg-background px-4 py-6">
-              <div className="flex items-center gap-5">
-                <span className="relative">
-                  <Avatar src={inez.avatar} size={80} />
-                  {muted && (
-                    <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 grid size-7 place-items-center rounded-full bg-surface-tertiary text-error-text shadow-[0_0_0_3px_var(--color-background)]">
-                      <MicOff size={14} />
-                    </span>
+    <Scaled width={960} label="A call between Inez and Theo, with its safety number beside it">
+      <div className="grid grid-cols-[3fr_2fr] items-center gap-6">
+        <AppFrame frameRef={frame} label="A call between Inez and Theo, above their messages" className="h-[720px]">
+          <div className="flex h-full flex-col bg-surface">
+            <PeerHeader peer={theo} remote={false} onCall={start} />
+            {call && (
+              <div role="group" aria-label="Call with theo" className="flex shrink-0 flex-col items-center gap-4 border-b border-border-secondary bg-background px-4 py-6">
+                <div className="flex items-center gap-5">
+                  <span className="relative">
+                    <Avatar src={inez.avatar} size={80} />
+                    {muted && (
+                      <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 grid size-7 place-items-center rounded-full bg-surface-tertiary text-error-text shadow-[0_0_0_3px_var(--color-background)]">
+                        <MicOff size={14} />
+                      </span>
+                    )}
+                  </span>
+                  <Avatar src={theo.avatar} size={80} className={connected ? "" : "animate-pulse opacity-60"} />
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-text-secondary">
+                  {connected ? <span className="tabular-nums">{`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`}</span> : "Calling…"}
+                  {connected && (
+                    <button type="button" onClick={() => setShowNumber(true)} className={`inline-flex cursor-pointer items-center gap-1.5 text-xs hover:text-text ${verified ? "text-success" : "text-text-tertiary"}`}>
+                      {verified ? <ShieldCheck size={13} aria-hidden="true" /> : <Lock size={13} aria-hidden="true" />}
+                      End-to-end encrypted · {verified ? "verified" : "not verified"}
+                    </button>
                   )}
-                </span>
-                <Avatar src={theo.avatar} size={80} className={connected ? "" : "animate-pulse opacity-60"} />
+                </div>
+                <div className="flex items-center gap-3">
+                  {connected && (
+                    <button
+                      type="button"
+                      aria-label={muted ? "Unmute" : "Mute"}
+                      aria-pressed={muted}
+                      onClick={() => setMuted((v) => !v)}
+                      className={`grid size-12 cursor-pointer place-items-center rounded-full transition-colors ${muted ? "bg-error/14 text-error-text hover:bg-error/22" : "bg-surface-secondary text-text hover:bg-surface-tertiary"}`}
+                    >
+                      {muted ? <MicOff size={20} /> : <Mic size={20} />}
+                    </button>
+                  )}
+                  <Button variant="destructive" size="none" type="button" aria-label="Hang up" onClick={hangUp} className="grid size-12 cursor-pointer place-items-center rounded-full">
+                    <PhoneOff size={20} />
+                  </Button>
+                </div>
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-text-secondary">
-                {connected ? <span className="tabular-nums">{`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`}</span> : "Calling…"}
-                {connected && (
-                  <button type="button" onClick={() => setShowNumber(true)} className={`inline-flex cursor-pointer items-center gap-1.5 text-xs hover:text-text ${verified ? "text-success" : "text-text-tertiary"}`}>
-                    {verified ? <ShieldCheck size={13} aria-hidden="true" /> : <Lock size={13} aria-hidden="true" />}
-                    End-to-end encrypted · {verified ? "verified" : "not verified"}
-                  </button>
-                )}
-              </div>
-              <div className="flex items-center gap-3">
-                {connected && (
-                  <button type="button" aria-label={muted ? "Unmute" : "Mute"} aria-pressed={muted} onClick={() => setMuted((v) => !v)} className={`grid size-12 cursor-pointer place-items-center rounded-full transition-colors ${muted ? "bg-error/14 text-error-text hover:bg-error/22" : "bg-surface-secondary text-text hover:bg-surface-tertiary"}`}>
-                    {muted ? <MicOff size={20} /> : <Mic size={20} />}
-                  </button>
-                )}
-                <Button variant="destructive" size="none" type="button" aria-label="Hang up" onClick={hangUp} className="grid size-12 cursor-pointer place-items-center rounded-full">
-                  <PhoneOff size={20} />
-                </Button>
-              </div>
-            </div>
-          )}
-          <Chat
-            me="inez"
-            target="@theo"
-            messages={messages}
-            day="31 December 2026"
-            intro={<Beginning peer={theo} remote={false} />}
-            onSend={(text, replyTo) => setMessages((now) => [...now, newMessage({ from: "inez", at: clock(), text, replyTo })])}
-            onReact={(id, face: Expression) => setMessages((now) => toggleReaction(now, id, face, "inez"))}
-          />
-        </div>
-      </AppFrame>
-
-      {showNumber && (
-        <div role="group" aria-label="Safety number" className="pb-app mx-auto w-full max-w-md rounded-xl bg-surface-tertiary p-6 text-text shadow-modal">
-          <p className="pb-title m-0">Safety number</p>
-          <p className="m-0 mb-4 mt-1.5 text-sm text-text-tertiary">If theo reads you the same digits (in person, or over another app), nobody can be listening in between you.</p>
-          <p className="m-0 grid grid-cols-4 gap-x-4 gap-y-2 text-center font-mono text-base tabular-nums max-sm:text-sm">
-            {SAFETY_NUMBER.map((group) => (
-              <span key={group}>{group}</span>
-            ))}
-          </p>
-          <div className="mt-6 flex justify-end gap-2">
-            <Button variant="ghost" onClick={() => setShowNumber(false)}>
-              Close
-            </Button>
-            {!verified && <Button onClick={() => setVerified(true)}>They match</Button>}
+            )}
+            <Chat
+              me="inez"
+              target="@theo"
+              messages={messages}
+              day="31 December 2026"
+              intro={<Beginning peer={theo} remote={false} />}
+              onSend={(text, replyTo) => setMessages((now) => [...now, newMessage({ from: "inez", at: clock(), text, replyTo })])}
+              onReact={(id, face: Expression) => setMessages((now) => toggleReaction(now, id, face, "inez"))}
+            />
           </div>
-        </div>
-      )}
-    </div>
+        </AppFrame>
+
+        {showNumber && (
+          <div role="group" aria-label="Safety number" className="pb-app mx-auto w-full max-w-md rounded-xl bg-surface-tertiary p-6 text-text shadow-modal">
+            <p className="pb-title m-0">Safety number</p>
+            <p className="m-0 mb-4 mt-1.5 text-sm text-text-tertiary">If theo reads you the same digits (in person, or over another app), nobody can be listening in between you.</p>
+            <p className="m-0 grid grid-cols-4 gap-x-4 gap-y-2 text-center font-mono text-base tabular-nums ">
+              {SAFETY_NUMBER.map((group) => (
+                <span key={group}>{group}</span>
+              ))}
+            </p>
+            <div className="mt-6 flex justify-end gap-2">
+              <Button variant="ghost" onClick={() => setShowNumber(false)}>
+                Close
+              </Button>
+              {!verified && <Button onClick={() => setVerified(true)}>They match</Button>}
+            </div>
+          </div>
+        )}
+      </div>
+    </Scaled>
   );
 }
 

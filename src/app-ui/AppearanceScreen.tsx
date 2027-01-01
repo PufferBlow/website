@@ -8,17 +8,15 @@ import { ServerBanner, ServerCard, TIDEPOOL_LOOK } from "./ServerCard";
 import { BANNER_HEIGHTS, BANNER_LINES, ICON_STYLE_CHOICES, NAME_STYLES, randomLook, SERVER_BANNER_CHOICES, serverLookOf, THEMES, type BannerFill, type ServerLook, type ServerLookChoice } from "./serverLook";
 
 const PICKED = "aria-pressed:shadow-[0_0_0_2px_var(--color-background-secondary),0_0_0_4px_var(--color-text)]";
-/** Left out in a narrow box. There the screen is as tall as what is in it, so that it does not catch the page's scrolling. */
-const FOLDED = "@max-xl:hidden";
 const FILLS: ReadonlyArray<{ value: BannerFill; label: string }> = [
   { value: "solid", label: "One colour" },
   { value: "gradient", label: "Two colours" },
 ];
 const FACE_LABELS: Record<Expression, string> = { default: "Puffer", happy: "Happy", wink: "Wink", sleepy: "Sleepy", surprised: "Surprised", grumpy: "Grumpy" };
 
-function Panel({ title, action, className = "", children }: { title: string; action?: ReactNode; className?: string; children: ReactNode }) {
+function Panel({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <section className={`rounded-lg bg-background-secondary p-4 @xl:p-5 ${className}`}>
+    <section className="rounded-lg bg-background-secondary p-5">
       <div className="mb-4 flex min-h-8 items-start justify-between gap-4">
         <p className="pb-title m-0">{title}</p>
         {action}
@@ -28,9 +26,9 @@ function Panel({ title, action, className = "", children }: { title: string; act
   );
 }
 
-function Group({ label, className = "", children }: { label: string; className?: string; children: ReactNode }) {
+function Group({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div role="group" aria-label={label} className={`flex min-w-0 flex-col gap-2.5 ${className}`}>
+    <div role="group" aria-label={label} className="flex min-w-0 flex-col gap-2.5">
       <span className="pb-section-label text-text-tertiary">{label}</span>
       {children}
     </div>
@@ -74,8 +72,8 @@ function ChoiceRow<T extends string>({ label, value, onChange, options }: { labe
 
 function UploadRow({ wide }: { wide?: boolean }) {
   return (
-    <Still className="flex items-center gap-4 @max-xl:hidden">
-      <span className={`grid shrink-0 place-items-center bg-surface-tertiary text-text-muted ${wide ? "h-16 w-44 rounded-md " : "size-18 rounded-full"}`}>
+    <Still className="flex items-center gap-4">
+      <span className={`grid shrink-0 place-items-center bg-surface-tertiary text-text-muted ${wide ? "h-16 w-44 rounded-md @max-xl:w-24" : "size-18 rounded-full"}`}>
         <span className="flex flex-col items-center gap-1 text-xs">
           <ImagePlus size={18} />
           Default
@@ -124,14 +122,12 @@ export function AppearanceScreen({ className }: { className?: string }) {
 
   return (
     <AppFrame label="The Appearance screen of the control panel" className={className}>
-      <div className="h-full overflow-y-auto bg-surface px-3 py-[22px] @xl:px-5 @2xl:px-6">
+      <div className="h-full overflow-y-auto bg-surface px-5 py-[22px] @2xl:px-6">
         <p className="pb-display m-0">Appearance</p>
         <p className="m-0 mb-4 mt-1 text-sm text-text-tertiary">The banner, icon and colours of your server.</p>
         <div className="grid items-start gap-4 @4xl:grid-cols-[minmax(0,1fr)_320px]">
-          {/* In one column the preview stands between the colours and the banner, near what changes it. */}
-          <div className="flex min-w-0 flex-col gap-4 @max-4xl:contents">
+          <div className="flex min-w-0 flex-col gap-4">
             <Panel
-              className="@max-4xl:order-1"
               title="Colours"
               action={
                 <Button size="sm" variant="secondary" onClick={() => setChoice((now) => randomLook(now))}>
@@ -155,7 +151,7 @@ export function AppearanceScreen({ className }: { className?: string }) {
               </Group>
             </Panel>
 
-            <Panel title="Banner" className="@max-4xl:order-3">
+            <Panel title="Banner">
               <UploadRow wide />
               <Group label="Pattern">
                 <div className="grid grid-cols-2 gap-2.5 @xl:grid-cols-3 @3xl:grid-cols-5">
@@ -166,7 +162,7 @@ export function AppearanceScreen({ className }: { className?: string }) {
                       aria-label={`Banner: ${option.label}`}
                       aria-pressed={look.bannerPattern === option.id}
                       onClick={() => set({ banner_pattern: option.id })}
-                      className={`relative flex h-12 cursor-pointer @xl:h-16 items-end overflow-hidden rounded-md p-1.5 text-left ${PICKED}`}
+                      className={`relative flex h-16 cursor-pointer items-end overflow-hidden rounded-md p-1.5 text-left ${PICKED}`}
                       style={{ background: serverLookOf(HOME, { ...choice, banner_pattern: option.id }).banner("85% 30%") } as CSSProperties}
                     >
                       <span className="rounded-[5px] bg-black/70 px-1.5 py-[3px] text-xs font-semibold leading-none text-text">{option.label}</span>
@@ -174,10 +170,10 @@ export function AppearanceScreen({ className }: { className?: string }) {
                   ))}
                 </div>
               </Group>
-              <Group label="Drawn on" className={FOLDED}>
+              <Group label="Drawn on">
                 <ChoiceRow label="Drawn on" value={look.bannerFill} onChange={(banner_fill) => set({ banner_fill })} options={FILLS} />
               </Group>
-              <div className={`grid gap-6 @5xl:grid-cols-2 ${FOLDED}`}>
+              <div className="grid gap-6 @5xl:grid-cols-2">
                 <Group label="Height">
                   <ChoiceRow label="Height" value={look.bannerHeight} onChange={(banner_height) => set({ banner_height })} options={BANNER_HEIGHTS} />
                 </Group>
@@ -187,7 +183,7 @@ export function AppearanceScreen({ className }: { className?: string }) {
               </div>
             </Panel>
 
-            <Panel title="Name" className={`@max-4xl:order-4 ${FOLDED}`}>
+            <Panel title="Name">
               <div className="grid gap-2.5 @xl:grid-cols-3">
                 {NAME_FONTS.map((font) => (
                   <button
@@ -205,7 +201,7 @@ export function AppearanceScreen({ className }: { className?: string }) {
               </div>
             </Panel>
 
-            <Panel title="Icon" className={`@max-4xl:order-4 ${FOLDED}`}>
+            <Panel title="Icon">
               <UploadRow />
               <Group label="Drawn icon">
                 <div className="flex flex-wrap gap-3">
@@ -224,7 +220,7 @@ export function AppearanceScreen({ className }: { className?: string }) {
             </Panel>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-3 @max-4xl:order-2 @4xl:sticky @4xl:top-0">
+          <div className="flex min-w-0 flex-col gap-3 @max-4xl:order-first @4xl:sticky @4xl:top-0">
             <div className="flex flex-wrap gap-2">
               <Button disabled={!changed} onClick={() => setSaved(choice)}>
                 Save look

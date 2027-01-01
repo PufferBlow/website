@@ -69,9 +69,9 @@ export function HeaderIcon({ children, className }: { children: ReactNode; class
   return <Still className={cn(headerIcon, className)}>{children}</Still>;
 }
 
-export function HeaderSearch({ label, className }: { label: string; className?: string }) {
+export function HeaderSearch({ label }: { label: string }) {
   return (
-    <Still className={cn("flex h-8 w-[190px] items-center gap-2 rounded-pill bg-surface-secondary pl-3 pr-1 text-sm text-text-muted @max-xl:hidden", className)}>
+    <Still className="flex h-8 w-[190px] items-center gap-2 rounded-pill bg-surface-secondary pl-3 pr-1 text-sm text-text-muted @max-xl:hidden">
       <Search size={15} className="shrink-0 text-text-tertiary" />
       <span className="truncate">Search {label}</span>
     </Still>

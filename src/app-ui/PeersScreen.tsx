@@ -41,7 +41,7 @@ const PEERS: Peer[] = [
   { host: "spamreef.example", status: "blocked", known: "Software not known. Use Check now.", active: "Never", latency: "–", delivery: "–", policy: ALL_ON },
 ];
 
-const COLUMNS = "grid-cols-[minmax(0,1fr)_70px_110px_104px_14px] @max-xl:grid-cols-[minmax(0,1fr)_auto] @max-xl:gap-2";
+const COLUMNS = "grid-cols-[minmax(0,1fr)_70px_110px_104px_14px] @max-xl:grid-cols-[minmax(0,1fr)_104px_14px]";
 
 /** Control panel, Peers: which servers this one talks to, and the rules for each. */
 export function PeersScreen() {
@@ -56,14 +56,14 @@ export function PeersScreen() {
 
   return (
     <AppFrame label="The Peers screen of the control panel">
-      <div className="bg-surface px-3 py-[22px] @xl:px-5 @2xl:px-6">
+      <div className="bg-surface px-5 py-[22px] @2xl:px-6">
         <p className="pb-display m-0">Peers</p>
         <p className="m-0 mb-4 mt-1 text-sm text-text-tertiary">The instances this one federates with, and the rules for each.</p>
-        <div className="grid items-start gap-3 @4xl:grid-cols-[minmax(0,1fr)_280px]">
-          <div className="flex min-w-0 flex-col gap-4 rounded-lg bg-background-secondary p-3 @xl:p-4">
+        <div className="grid items-start gap-3 @3xl:grid-cols-[minmax(0,1fr)_280px]">
+          <div className="flex min-w-0 flex-col gap-4 rounded-lg bg-background-secondary p-4">
             <div className="grid grid-cols-2 gap-2 @xl:grid-cols-4">
               {STATUSES.map((status) => (
-                <button key={status} type="button" aria-pressed={filter === status} onClick={() => setFilter(filter === status ? undefined : status)} className={`flex cursor-pointer flex-col gap-3 rounded-lg p-3.5 @max-xl:flex-row @max-xl:items-center @max-xl:justify-between @max-xl:px-3 @max-xl:py-2 text-left transition-colors duration-(--motion-fast) hover:bg-surface-tertiary ${filter === status ? "bg-surface-tertiary" : "bg-surface-secondary"}`}>
+                <button key={status} type="button" aria-pressed={filter === status} onClick={() => setFilter(filter === status ? undefined : status)} className={`flex cursor-pointer flex-col gap-3 rounded-lg p-3.5 text-left transition-colors duration-(--motion-fast) hover:bg-surface-tertiary ${filter === status ? "bg-surface-tertiary" : "bg-surface-secondary"}`}>
                   <span className="pb-section-label flex items-center gap-[7px]">
                     <span className="size-[7px] rounded-full" style={{ background: LOOK[status].colour }} />
                     {LOOK[status].label}
@@ -77,7 +77,7 @@ export function PeersScreen() {
               <span className="pb-section-label">Mode</span>
               <div role="group" aria-label="Federation mode" className="flex gap-1 rounded-md bg-surface p-1">
                 {(Object.keys(MODES) as Mode[]).map((id) => (
-                  <button key={id} type="button" aria-pressed={id === mode} onClick={() => setMode(id)} className={`h-7 cursor-pointer pointer-coarse:h-9 rounded-[7px] px-3 text-sm font-semibold ${id === mode ? "bg-surface-tertiary text-text" : "text-text-muted hover:text-text"}`}>
+                  <button key={id} type="button" aria-pressed={id === mode} onClick={() => setMode(id)} className={`h-7 cursor-pointer rounded-[7px] px-3 text-sm font-semibold ${id === mode ? "bg-surface-tertiary text-text" : "text-text-muted hover:text-text"}`}>
                     {MODES[id].label}
                   </button>
                 ))}
@@ -97,7 +97,7 @@ export function PeersScreen() {
                 <span>{filter ? LOOK[filter].label : `Instances · ${rows.length}`}</span>
                 <span className="text-right @max-xl:hidden">Follows</span>
                 <span className="@max-xl:hidden">Last activity</span>
-                <span className="@max-xl:hidden">Status</span>
+                <span>Status</span>
               </div>
               <ul className="m-0 flex list-none flex-col gap-0.5 p-0 pt-1.5">
                 {rows.map((p) => (
@@ -113,7 +113,7 @@ export function PeersScreen() {
                         <span className="size-2 rounded-full" style={{ background: LOOK[p.status].colour }} />
                         {LOOK[p.status].label}
                       </span>
-                      <ChevronRight size={14} aria-hidden="true" className="text-text-faint @max-xl:hidden" />
+                      <ChevronRight size={14} aria-hidden="true" className="text-text-faint" />
                     </button>
                   </li>
                 ))}
