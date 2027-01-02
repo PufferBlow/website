@@ -5,6 +5,7 @@ import { Button, type Expression } from "@pufferblow/spines";
 import { Chat, newMessage, toggleReaction, type Message } from "./Chat";
 import { TIDE_GAUGE } from "./messages";
 import { AppFrame, Avatar, clock, HeaderIcon, HeaderSearch, MuteIcon, nameStyle, PinIcon, Still, useLater, useSeen } from "./parts";
+import { ServersView } from "./ServersView";
 import { ON_KELP, PEOPLE, type Person } from "./people";
 import { Scaled } from "./Scaled";
 
@@ -21,6 +22,9 @@ function PeerHeader({ peer, remote, onCall }: { peer: Person; remote: boolean; o
         <p className="m-0 mt-0.5 text-xs text-text-tertiary">Online</p>
       </div>
       <div className="flex shrink-0 items-center gap-1">
+        <HeaderIcon>
+          <Lock size={17} />
+        </HeaderIcon>
         <Still className="flex h-8 items-center gap-1.5 px-2 text-xs font-semibold text-text-tertiary @max-md:hidden">
           <Timer size={17} />1 day
         </Still>
@@ -116,6 +120,7 @@ export function TwoServers() {
           <span key={caption}>{caption}</span>
         ))}
       </div>
+      <ServersView messages={here} />
     </>
   );
 }

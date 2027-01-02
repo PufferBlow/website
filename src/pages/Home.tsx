@@ -120,7 +120,7 @@ export default function Home() {
           text={
             <>
               Inez has an account on tidepool.example and Lena has one on kelp.example. These are their two screens. <span className="lg:hidden">What one writes arrives on the other.</span>
-              <span className="max-lg:hidden">Write on one and it arrives on the other.</span>
+              <span className="max-lg:hidden">Write on one and it arrives on the other.</span> Their messages and files are end-to-end encrypted, so neither server can read them.
             </>
           }
         >
